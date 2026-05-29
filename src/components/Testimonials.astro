@@ -1,0 +1,55 @@
+---
+const testimonials = [
+  {
+    name: 'عبدالله الشمري',
+    role: 'ضيف دائم',
+    text: 'أفضل تجربة مطعم سعودي في الرياض. الأجواء الملكية والخدمة الاستثنائية تجعل كل زيارة مناسبة لا تُنسى.',
+    rating: 5,
+  },
+  {
+    name: 'سارة القحطاني',
+    role: 'مدونة طعام',
+    text: 'المندي هنا بمستوى آخر! لحم طري ونكهة مميزة. التصوير في المكان رائع والإضاءة فاخرة.',
+    rating: 5,
+  },
+  {
+    name: 'فهد العتيبي',
+    role: 'رجل أعمال',
+    text: 'أحب أستضيف ضيوفي هنا. الاحترافية في كل تفصيلة من الاستقبال حتى الوداع. موصى به بشدة.',
+    rating: 5,
+  },
+];
+---
+
+<section id="testimonials" class="section-alt gsap-fade-up">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="mb-12 text-center">
+      <p class="eyebrow justify-center">آراء ضيوفنا</p>
+      <h2 class="heading-lg mt-4">ماذا يقولون عنا</h2>
+    </div>
+
+    <div class="gsap-stagger-parent grid gap-6 md:grid-cols-3">
+      {testimonials.map((t) => (
+        <div class="gsap-stagger-child glass-card p-6 md:p-8">
+          <div class="flex gap-1 text-gold">
+            {Array.from({ length: t.rating }).map(() => (
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.953a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.286 3.953c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.286-3.953a1 1 0 00-.364-1.118L2.075 9.38c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.953z" />
+              </svg>
+            ))}
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-slate-300 md:text-base">{t.text}</p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gold/10 text-gold font-bold text-sm">
+              {t.name.charAt(0)}
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-white">{t.name}</p>
+              <p class="text-xs text-slate-400">{t.role}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,213 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  url?: string;
+}
+
+const {
+  title = 'مطعم السرايا | فخامة المذاق السعودي',
+  description = 'مطعم السرايا - تجربة طعام سعودية فاخرة تجمع بين الأطباق التقليدية والنكهات العصرية في أجواء ملكية لا تُنسى',
+  image = 'https://picsum.photos/seed/saraya-og/1200/630',
+  url = 'https://al-saraya.example.com',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, url);
+
+const schemaData = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: 'مطعم السرايا',
+  alternateName: 'Al Saraya Restaurant',
+  url,
+  image,
+  description,
+  servesCuisine: ['سعودي', 'عربي', 'مشويات', 'أرز ومندي'],
+  priceRange: '$$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'طريق الملك فهد، حي العليا',
+    addressLocality: 'الرياض',
+    addressRegion: 'الرياض',
+    postalCode: '12211',
+    addressCountry: 'SA',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 24.7136, longitude: 46.6753 },
+  telephone: '+966112345678',
+  email: 'info@al-saraya.sa',
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+      opens: '12:00',
+      closes: '00:00',
+    },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Friday', opens: '13:00', closes: '01:00' },
+  ],
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '820', bestRating: '5' },
+  acceptsReservations: 'True',
+};
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="Arabic" />
+    <meta name="author" content="مطعم السرايا" />
+    <link rel="canonical" href={canonicalURL.toString()} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.toString()} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content="ar_SA" />
+    <meta property="og:site_name" content="مطعم السرايا" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL.toString()} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={image} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://picsum.photos" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Tajawal:wght@300;400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+  </head>
+  <body class="bg-dark text-slate-200 font-arabic antialiased">
+    <!-- Navbar -->
+    <header
+      class="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-dark/70 backdrop-blur-xl"
+      id="site-header"
+    >
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <a href="#hero" class="flex items-center gap-2 text-xl font-bold tracking-tight text-white">
+          <span class="inline-block h-2.5 w-2.5 rounded-full bg-gold shadow-[0_0_16px_rgba(201,164,74,0.8)]"></span>
+          <span>السرايا</span>
+        </a>
+        <ul class="hidden items-center gap-8 text-sm text-slate-300 md:flex">
+          <li><a href="#about" class="transition hover:text-gold">عن المطعم</a></li>
+          <li><a href="#menu" class="transition hover:text-gold">القائمة</a></li>
+          <li><a href="#gallery" class="transition hover:text-gold">المعرض</a></li>
+          <li><a href="#reservations" class="transition hover:text-gold">الحجوزات</a></li>
+        </ul>
+        <a
+          href="#reservations"
+          class="hidden rounded-full border border-gold/40 bg-gold/10 px-5 py-2 text-sm font-medium text-gold transition hover:border-gold hover:bg-gold hover:text-dark md:inline-block"
+        >
+          احجز طاولتك
+        </a>
+      </nav>
+    </header>
+
+    <slot />
+
+    <script>
+      import Lenis from 'lenis';
+      import { gsap } from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const lenis = new Lenis({
+        duration: 1.15,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time: number) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            lenis.scrollTo(target as HTMLElement, { offset: -80 });
+          }
+        });
+      });
+
+      // Header style on scroll
+      const header = document.getElementById('site-header');
+      if (header) {
+        ScrollTrigger.create({
+          start: 'top -20',
+          end: 99999,
+          onUpdate: (self) => header.classList.toggle('is-scrolled', self.scroll() > 20),
+        });
+      }
+
+      // Fade-up
+      gsap.utils.toArray<HTMLElement>('.gsap-fade-up').forEach((el) => {
+        gsap.from(el, {
+          y: 48,
+          opacity: 0,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' },
+        });
+      });
+
+      // Stagger grids
+      gsap.utils.toArray<HTMLElement>('.gsap-stagger-parent').forEach((parent) => {
+        const children = parent.querySelectorAll('.gsap-stagger-child');
+        if (!children.length) return;
+        gsap.from(children, {
+          y: 40,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: parent, start: 'top 85%', toggleActions: 'play none none reverse' },
+        });
+      });
+
+      // Parallax backgrounds
+      gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
+        gsap.to(el, {
+          yPercent: 18,
+          ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
+        });
+      });
+
+      // Counters
+      gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
+        const to = Number(el.dataset.count || '0');
+        const obj = { v: 0 };
+        gsap.to(obj, {
+          v: to,
+          duration: 1.8,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
+          onUpdate: () => (el.textContent = Math.round(obj.v).toLocaleString('ar-SA')),
+        });
+      });
+
+      window.addEventListener('load', () => ScrollTrigger.refresh());
+    </script>
+  </body>
+</html>

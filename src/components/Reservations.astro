@@ -1,0 +1,145 @@
+---
+const times = ['13:00', '14:00', '15:00', '18:00', '19:00', '20:00', '21:00', '22:00'];
+const guests = [1, 2, 3, 4, 5, 6, 7, 8];
+---
+
+<section id="reservations" class="relative overflow-hidden py-24 md:py-32">
+  <div class="absolute inset-0 z-0">
+    <img
+      data-parallax
+      src="https://picsum.photos/seed/saraya-reserve/1920/1200"
+      alt=""
+      class="absolute inset-0 h-[115%] w-full object-cover opacity-20"
+      loading="lazy"
+      aria-hidden="true"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-dark via-dark/95 to-dark"></div>
+  </div>
+
+  <div class="relative mx-auto grid max-w-7xl grid-cols-1 gap-14 px-6 lg:grid-cols-5 lg:gap-10">
+    <div class="lg:col-span-2">
+      <p class="eyebrow gsap-fade-up">الحجوزات</p>
+      <h2 class="heading-lg gsap-fade-up mt-5">
+        احجز طاولتك <span class="text-gradient-gold">في السرايا</span>
+      </h2>
+      <p class="gsap-fade-up mt-5 text-slate-400">
+        نرحب بضيوفنا الكرام. أكمل النموذج وسيتواصل معكم فريقنا خلال دقائق لتأكيد الحجز وتجهيز أفضل
+        طاولة تناسب المناسبة.
+      </p>
+
+      <div class="gsap-stagger-parent mt-10 space-y-5">
+        <div class="gsap-stagger-child flex items-start gap-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-gold/10 text-gold">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-white">اتصل بنا</div>
+            <a href="tel:+966112345678" class="text-sm text-slate-400 hover:text-gold">+966 11 234 5678</a>
+          </div>
+        </div>
+        <div class="gsap-stagger-child flex items-start gap-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-gold/10 text-gold">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-white">ساعات العمل</div>
+            <div class="text-sm text-slate-400">يومياً 12:00 ظهراً - 12:00 منتصف الليل</div>
+          </div>
+        </div>
+        <div class="gsap-stagger-child flex items-start gap-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-gold/10 text-gold">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-white">العنوان</div>
+            <div class="text-sm text-slate-400">طريق الملك فهد، حي العليا، الرياض</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-3">
+      <form
+        id="reservation-form"
+        class="glass-card gsap-fade-up space-y-5 p-6 md:p-8"
+        novalidate
+      >
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div>
+            <label class="mb-2 block text-sm text-slate-400" for="name">الاسم الكامل</label>
+            <input type="text" id="name" name="name" required placeholder="أدخل اسمك" class="input-field" />
+          </div>
+          <div>
+            <label class="mb-2 block text-sm text-slate-400" for="phone">رقم الجوال</label>
+            <input type="tel" id="phone" name="phone" required placeholder="05xxxxxxxx" class="input-field" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div>
+            <label class="mb-2 block text-sm text-slate-400" for="date">التاريخ</label>
+            <input type="date" id="date" name="date" required class="input-field" />
+          </div>
+          <div>
+            <label class="mb-2 block text-sm text-slate-400" for="time">الوقت</label>
+            <select id="time" name="time" required class="input-field">
+              <option value="">اختر الوقت</option>
+              {times.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </div>
+          <div>
+            <label class="mb-2 block text-sm text-slate-400" for="guests">عدد الأشخاص</label>
+            <select id="guests" name="guests" required class="input-field">
+              <option value="">اختر العدد</option>
+              {guests.map((g) => <option value={g}>{g} {g === 1 ? 'شخص' : 'أشخاص'}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="mb-2 block text-sm text-slate-400" for="notes">ملاحظات (اختياري)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="مناسبة خاصة، طلبات معينة..." class="input-field resize-none"></textarea>
+        </div>
+
+        <div class="flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-5 sm:flex-row">
+          <p class="text-xs text-slate-500">بالضغط على الحجز أنت توافق على شروط التواصل.</p>
+          <button type="submit" class="btn-primary w-full sm:w-auto">
+            تأكيد الحجز
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          id="reservation-success"
+          class="hidden rounded-xl border border-gold/30 bg-gold/10 p-4 text-center text-sm text-gold"
+        >
+          تم استلام طلب الحجز بنجاح — سيتواصل معكم فريقنا قريباً لتأكيد الحجز.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('reservation-form') as HTMLFormElement | null;
+  const success = document.getElementById('reservation-success');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    success?.classList.remove('hidden');
+    form.reset();
+  });
+</script>

@@ -1,0 +1,116 @@
+---
+const images = [
+  { seed: 'saraya-g1', alt: 'أجواء المطعم', span: 'md:col-span-2 md:row-span-2', ratio: '1200/900' },
+  { seed: 'saraya-g2', alt: 'طبق التوقيع', span: '', ratio: '800/600' },
+  { seed: 'saraya-g3', alt: 'القهوة السعودية', span: '', ratio: '800/600' },
+  { seed: 'saraya-g4', alt: 'المشويات', span: 'md:col-span-2', ratio: '1200/600' },
+  { seed: 'saraya-g5', alt: 'جلسة خاصة', span: '', ratio: '800/600' },
+  { seed: 'saraya-g6', alt: 'الحلويات', span: '', ratio: '800/600' },
+  { seed: 'saraya-g7', alt: 'المدخل الملكي', span: '', ratio: '800/600' },
+];
+---
+
+<section id="gallery" class="relative py-24 md:py-32">
+  <div class="absolute inset-0 bg-noise opacity-40"></div>
+  <div class="relative mx-auto max-w-7xl px-6">
+    <div class="text-center">
+      <p class="eyebrow gsap-fade-up justify-center">معرض الصور</p>
+      <h2 class="heading-lg gsap-fade-up mt-5">
+        لمحات من <span class="text-gradient-gold">السرايا</span>
+      </h2>
+      <div class="divider-gold"></div>
+      <p class="gsap-fade-up mx-auto mt-4 max-w-2xl text-slate-400">
+        جولة بصرية بين أرجاء المطعم، الأطباق التوقيعية، والأجواء الملكية.
+      </p>
+    </div>
+
+    <div class="gsap-stagger-parent mt-14 grid grid-cols-2 gap-4 md:grid-cols-4 md:auto-rows-[200px]">
+      {
+        images.map((img, i) => (
+          <button
+            type="button"
+            data-gallery-trigger
+            data-src={`https://picsum.photos/seed/${img.seed}/1600/1200`}
+            data-alt={img.alt}
+            class={`group relative overflow-hidden rounded-2xl border border-white/5 ${img.span}`}
+            aria-label={`عرض الصورة: ${img.alt}`}
+          >
+            <img
+              src={`https://picsum.photos/seed/${img.seed}/800/600`}
+              alt={img.alt}
+              class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+              loading={i < 2 ? 'eager' : 'lazy'}
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/10 to-transparent opacity-80 transition-opacity group-hover:opacity-100"></div>
+            <div class="absolute inset-0 flex items-end p-5">
+              <div class="translate-y-3 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                <span class="text-sm font-semibold text-white">{img.alt}</span>
+                <div class="mt-1 text-xs text-gold">اضغط للتكبير</div>
+              </div>
+            </div>
+            <div class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-dark/60 text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+            </div>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-dark/95 p-4 backdrop-blur-xl"
+    role="dialog"
+    aria-modal="true"
+  >
+    <button
+      type="button"
+      id="lightbox-close"
+      class="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition hover:bg-white/10"
+      aria-label="إغلاق"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="max-h-[90vh] max-w-[92vw] rounded-2xl object-contain" />
+  </div>
+</section>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const closeBtn = document.getElementById('lightbox-close');
+
+  if (lightbox && lightboxImg) {
+    document.querySelectorAll<HTMLButtonElement>('[data-gallery-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.src || '';
+        const alt = btn.dataset.alt || '';
+        lightboxImg.src = src;
+        lightboxImg.alt = alt;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    const close = () => {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    };
+
+    closeBtn?.addEventListener('click', close);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) close();
+    });
+  }
+</script>
